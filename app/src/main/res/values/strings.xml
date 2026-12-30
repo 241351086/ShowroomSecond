@@ -35,4 +35,8 @@
         <item>@drawable/motor3</item>
         <item>@drawable/motor4</item>
     </integer-array>
+
+    <string name="nama_mahasiswa">Mahasiswa</string>
+    <string name="deskripsi">Tentang kami</string>
+
 </resources>
