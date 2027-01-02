@@ -2,6 +2,10 @@ package com.project.showroomsecond
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.project.showroomsecond.databinding.ActivityMainBinding
 import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
@@ -10,15 +14,15 @@ import androidx.recyclerview.widget.RecyclerView
 import kotlin.jvm.java
 
 class MainActivity : AppCompatActivity() {
-    private lateinit var rvKendaraan: RecyclerView
+    private lateinit var binding: ActivityMainBinding
     private val list = ArrayList<Kendaraan>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        rvKendaraan = findViewById(R.id.rv_kendaraan)
-        rvKendaraan.setHasFixedSize(true)
+        binding.rvKendaraan.setHasFixedSize(true)
 
         list.addAll(getListKendaraan())
         showRecyclerList()
@@ -37,8 +41,11 @@ class MainActivity : AppCompatActivity() {
         val dataPhoto = resources.obtainTypedArray(R.array.data_photo)
         val listKendaraan = ArrayList<Kendaraan>()
         for (i in dataName.indices) {
-            val kendaraan = Kendaraan(dataName[i], dataDescription[i],
-                dataPhoto.getResourceId(i, -1))
+            val kendaraan = Kendaraan(
+                dataName[i],
+                dataDescription[i],
+                dataPhoto.getResourceId(i, -1)
+            )
             listKendaraan.add(kendaraan)
         }
         dataPhoto.recycle()
@@ -46,8 +53,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showRecyclerList() {
-        rvKendaraan.layoutManager = LinearLayoutManager(this)
+        binding.rvKendaraan.layoutManager = LinearLayoutManager(this)
         val listKendaraanAdapter = ListKendaraanAdapter(list)
-        rvKendaraan.adapter = listKendaraanAdapter
+        binding.rvKendaraan.adapter = listKendaraanAdapter
+
+        listKendaraanAdapter.setOnItemClickCallback(object : ListKendaraanAdapter.OnItemClickCallback {
+            override fun onItemClicked(data: Kendaraan) {
+                showSelectedKendaraan(data)
+            }
+        })
+    }
+
+    private fun showSelectedKendaraan(kendaraan: Kendaraan) {
+        Toast.makeText(this, "Kamu memilih " + kendaraan.name, Toast.LENGTH_SHORT).show()
     }
 }
