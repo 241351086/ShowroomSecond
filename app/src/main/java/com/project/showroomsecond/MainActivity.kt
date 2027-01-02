@@ -1,10 +1,17 @@
 package com.project.showroomsecond
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.project.showroomsecond.databinding.ActivityMainBinding
+import android.view.View
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import kotlin.jvm.java
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -19,6 +26,13 @@ class MainActivity : AppCompatActivity() {
 
         list.addAll(getListKendaraan())
         showRecyclerList()
+
+        // Menambahkan button About ke dalam halaman MainActivity
+        val btnAbout: Button = findViewById(R.id.btn_about_activity)
+        btnAbout.setOnClickListener(View.OnClickListener {
+            val intent = Intent(this@MainActivity, AboutActivity::class.java)
+            startActivity(intent)
+        })
     }
 
     private fun getListKendaraan(): ArrayList<Kendaraan> {
